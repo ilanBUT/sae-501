@@ -17,6 +17,17 @@ import "./back-end/breadcrumb-modal.js";
 import "./back-end/flash-message.js";
 import "/src/scripts/store-scroll-position.utils";
 
+
+document.querySelectorAll("[data-message-url]").forEach((row) => {
+    row.addEventListener("click", (event) => {
+        if (event.target.closest("a, button")) {
+            return;
+        }
+
+        window.location.href = row.dataset.messageUrl;
+    });
+});
+
 if (process.env.NODE_ENV === "development") {
     await import("./profiler-bar");
     await import("./vite.error-overlay");
