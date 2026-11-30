@@ -3,8 +3,8 @@ import "/src/styles/hero.css";
 import "/src/styles/index.css";
 import "/src/styles/tailwind.css";
 import "/src/styles/scroll-shadow.css";
-
 import "./store-scroll-position.utils";
+import "./contact.js";
 
 if (process.env.NODE_ENV === "development") {
     await import("./profiler-bar");
