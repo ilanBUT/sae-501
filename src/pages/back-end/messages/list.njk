@@ -1,0 +1,81 @@
+
+{% extends "layouts/back-end/base.njk" %}
+
+{% set active_menu_item = "messages" %}
+
+{% import "components/back-end/pagination.njk" as pagination with context %}
+
+{% block main %}
+    <div class="bg-white rounded-2xl shadow-md pb-6">
+        <header class="mb-1 p-6 flex justify-between gap-2 lg:flex-row flex-col">
+            <div>
+                {% include "components/back-end/breadcrumb.njk" %}
+                <h2 class="text-4xl">
+                    Liste des messages
+                </h2>
+                <p class="text-sm">{{ list_messages.count }} éléments au total</p>
+            </div>
+        </header>
+
+        <div class="px-6">
+            {% for item in list_errors %}
+                <p class="rounded-lg p-3 bg-red-100 text-red-800 border-solid border-x border-y border-red-700 mb-3">
+                    {{ item }}
+                </p>
+            {% endfor %}
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full bg-white rounded-lg overflow-hidden border-collapse">
+                <thead>
+                    <tr class="text-slate-800">
+                        <th class="font-bold px-6 py-3 text-left border-solid border-slate-200 border-b">Nom</th>
+                        <th class="font-bold px-6 py-3 text-left border-solid border-slate-200 border-b">E-mail</th>
+                        <th class="font-bold px-6 py-3 text-left border-solid border-slate-200 border-b">Profil</th>
+                        <th class="font-bold px-6 py-3 text-left border-solid border-slate-200 border-b">Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in list_messages.data %}
+                        <tr class="hover:bg-neutral-50 even:bg-blue-50 cursor-pointer" data-message-url="{{ admin_url ~ '/messages/' ~ item._id }}">
+                            <td class="bg-transparent border-solid border-slate-200 border-b py-4 px-6" data-label="Nom">
+                                <a href="{{ admin_url ~ '/messages/' ~ item._id }}" class="block text-slate-900 hocus:text-blue-700">
+                                    {{ item.firstname }} {{ item.lastname }}
+                                </a>
+                            </td>
+                            <td class="bg-transparent border-solid border-slate-200 border-b py-4 px-6" data-label="E-mail">
+                                {{ item.email }}
+                            </td>
+                            <td class="bg-transparent border-solid border-slate-200 border-b py-4 px-6" data-label="Profil">
+                                {% if item.identity == "student" %}
+                                    Étudiant(e)
+                                {% elif item.identity == "parent" %}
+                                    Parent
+                                {% elif item.identity == "other" %}
+                                    Autre
+                                {% else %}
+                                    Non précisé
+                                {% endif %}
+                            </td>
+                            <td class="bg-transparent border-solid border-slate-200 border-b py-4 px-6" data-label="Message">
+                                <p class="line-clamp-2" title="{{ item.message }}">
+                                    {{ item.message }}
+                                </p>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center bg-transparent border-solid border-slate-200 border-b py-4 px-6">
+                                Aucun message pour le moment.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="flex justify-between px-4 flex-col @3xl/main:flex-row relative items-center">
+            {{ pagination.item(list_messages) }}
+        </footer>
+    </div>
+{% endblock %}

@@ -1,3 +1,4 @@
+
 {% extends "layouts/back-end/base.njk" %}
 
 {% import "components/back-end/list-actions.njk" as list_actions %}
@@ -36,7 +37,7 @@
                 {% for item in list_articles.data %}
                     <tr class="hover:bg-neutral-50 even:bg-blue-50">
                         <td class="bg-transparent border-solid border-slate-200 border-b py-4 px-6" data-label="Titre">{{ item.title }}</td>
-                        <td class="py-4 px-6 bg-transparent border-solid border-slate-200 border-b shadow-transparent  @2xl/main:max-w-[300px]" data-label="Contenu">
+                        <td class="py-4 px-6 bg-transparent border-solid border-slate-200 border-b shadow-transparent @2xl/main:max-w-[300px]" data-label="Contenu">
                             <p class="line-clamp-2 md:line-clamp-1" title="{{ item.content }}">{{ item.content }}</p>
                         </td>
                         <td class="bg-transparent border-solid border-slate-200 border-b p-6" data-label="Auteur">
@@ -50,7 +51,6 @@
                         <td class="bg-transparent border-solid border-slate-200 border-b py-4 px-6" data-label="Dernière mise à jour">
                             <time datetime="{{ item.updated_at }}">{{ item.updated_at|date("dd/LL/yyyy à HH:mm") }}</time>
                         </td>
-
                         <td class="py-4 px-6 bg-transparent border-solid border-slate-200 border-b-2 @-3xl/main:border-b! shadow-transparent lg:text-right align-middle">
                             <div class="inline-flex gap-6 w-full justify-around">
                                 {{ list_actions.edit(admin_url ~ '/articles/' ~ item._id)}}
@@ -89,10 +89,59 @@
 
     <div class="bg-white rounded-2xl mb-10 shadow-md pb-6">
         <header class="mb-1 p-6 gap-2 lg:gap-0 flex justify-between lg:flex-row flex-col">
-            <h2 class="text-4xl">
-                Liste messages
-            </h2>
+            <div>
+                <h2 class="text-4xl">
+                    Liste messages
+                </h2>
+                <p class="text-sm">{{ list_messages.count }} messages au total - Les cinq derniers sont affichés</p>
+            </div>
         </header>
-        <p>A compléter</p>
+
+        <div class="overflow-x-auto">
+            <table class="w-full bg-white rounded-lg overflow-hidden border-collapse">
+                <thead>
+                    <tr class="text-slate-800">
+                        <th class="font-bold px-6 py-3 text-left border-solid border-slate-200 border-b">Nom</th>
+                        <th class="font-bold px-6 py-3 text-left border-solid border-slate-200 border-b">E-mail</th>
+                        <th class="font-bold px-6 py-3 text-left border-solid border-slate-200 border-b">Profil</th>
+                        <th class="font-bold px-6 py-3 text-left border-solid border-slate-200 border-b">Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in list_messages.data %}
+                        <tr class="hover:bg-neutral-50 even:bg-blue-50">
+                            <td class="bg-transparent border-solid border-slate-200 border-b py-4 px-6" data-label="Nom">
+                                {{ item.firstname }} {{ item.lastname }}
+                            </td>
+                            <td class="bg-transparent border-solid border-slate-200 border-b py-4 px-6" data-label="E-mail">
+                                <a href="mailto:{{ item.email }}" class="text-blue-700 hocus:text-blue-900">
+                                    {{ item.email }}
+                                </a>
+                            </td>
+                            <td class="bg-transparent border-solid border-slate-200 border-b py-4 px-6" data-label="Profil">
+                                {% if item.identity == "student" %}
+                                    Étudiant(e)
+                                {% elif item.identity == "parent" %}
+                                    Parent
+                                {% elif item.identity == "other" %}
+                                    Autre
+                                {% else %}
+                                    Non précisé
+                                {% endif %}
+                            </td>
+                            <td class="bg-transparent border-solid border-slate-200 border-b py-4 px-6" data-label="Message">
+                                <p class="line-clamp-2" title="{{ item.message }}">{{ item.message }}</p>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center bg-transparent border-solid border-slate-200 border-b py-4 px-6">
+                                Aucun message pour le moment.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 {% endblock %}
